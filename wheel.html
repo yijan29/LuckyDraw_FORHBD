@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08080a">
+<title>幸運轉盤</title>
+<meta name="description" content="轉動金屬輪盤，看看今天的手氣">
+<meta property="og:title" content="幸運轉盤">
+<meta property="og:description" content="轉動金屬輪盤，看看今天的手氣">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308080a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23dfe3e9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game">
+<div id="backdrop" aria-hidden="true"><img class="webA" src="assets/web-a.webp" alt=""><img class="webB" src="assets/web-b.webp" alt=""><img class="s1" src="assets/spark-pair.webp" alt=""><img class="s2" src="assets/spark.webp" alt=""><img class="s3" src="assets/spark.webp" alt=""></div>
+<a class="menu" href="admin.html?from=wheel" aria-label="後台管理"><i></i><i></i><i></i></a>
+<main>
+  <section id="wheel" class="view">
+    <div class="side">
+      <h1 class="title"><img src="assets/title-spin.webp" width="1300" height="800" alt="幸運轉盤 Lucky Spin"></h1>
+      <p class="lead">轉動輪盤，指針停在哪就是你的獎</p>
+      <button class="btn big" id="spinBtn" type="button">開始轉動</button>
+      <p class="note" id="wheelNote" role="status"></p>
+    </div>
+    <div class="wheel">
+      <div class="disc" id="disc"></div>
+      <div class="sheen"></div>
+      <img class="rim" src="assets/rim.webp" alt=""><img class="hub" src="assets/hub.webp" alt=""><img class="pointer" src="assets/pointer.webp" alt="">
+    </div>
+  </section>
+  <dialog id="result" aria-labelledby="resPrize">
+    <div class="resArt" id="resArt"><img src="assets/hub.webp" alt=""></div>
+    <p id="resLabel"></p>
+    <h2 id="resPrize"></h2>
+    <div class="row">
+      <button class="btn" id="resAgain" type="button">再轉一次</button>
+      <button class="ghost" id="resClose" type="button">關閉</button>
+    </div>
+  </dialog>
+</main>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/wheel.js"></script>
+</body>
+</html>
