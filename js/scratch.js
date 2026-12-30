@@ -72,6 +72,9 @@
   foil.onpointermove = e => { if (!last || !open()) return; for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) rub(at(q)); check(); };
   foil.onpointerup = foil.onpointercancel = () => { if (last) { last = null; check(); } };
 
+  /* 手指在卡片上時，不讓 LINE 把這個動作當成「往下拉關閉視窗」；雙指放大不受影響 */
+  for (const t of ['touchstart', 'touchmove']) $('card').addEventListener(t, e => { if (e.touches.length < 2 && e.cancelable) e.preventDefault(); }, { passive: false });
+
   coat.onload = coat.onerror = reset;
   coat.src = 'assets/foil.webp';
   addEventListener('pageshow', e => { if (e.persisted && state !== 'open' && state !== 'shown') reset(); });
