@@ -17,6 +17,20 @@
     if (coat.naturalWidth) x.drawImage(coat, 0, 0); else { x.fillStyle = '#b9bec7'; x.fillRect(0, 0, foil.width, foil.height); }
   }
 
+  /* 看得到塗層的格子：被票券外框蓋住的不算，免得玩家看不出哪裡還沒刮 */
+  function visible() {
+    const all = [...cells.keys()], f = document.querySelector('.frame'), c = document.createElement('canvas');
+    try {
+      const w = c.width = 580, h = c.height = 340, g = c.getContext('2d');
+      g.drawImage(f, 0, 0, w, h);
+      const d = g.getImageData(0, 0, w, h).data;
+      return all.filter(n => {
+        const u = foil.offsetLeft + (n % COLS + .5) / COLS * foil.offsetWidth, v = foil.offsetTop + ((n / COLS | 0) + .5) / ROWS * foil.offsetHeight;
+        return d[((v / f.offsetHeight * h | 0) * w + (u / f.offsetWidth * w | 0)) * 4 + 3] < 128;
+      });
+    } catch { return all; }   /* 直接雙擊檔案開啟時讀不到圖片像素，就算整張 */
+  }
+
   /* 第一次碰到塗層才抽獎並扣庫存 */
   function open() {
     if (state !== 'new') return state === 'open' || state === 'shown';
@@ -26,13 +40,7 @@
     $('cardLabel').textContent = item.win ? '恭喜中獎' : '這次沒有中獎';
     $('cardPrize').textContent = item.name;
     $('card').classList.toggle('lose', !item.win);
-    /* 獎項文字蓋到的格子 */
-    const f = foil.getBoundingClientRect(), kx = COLS / f.width, ky = ROWS / f.height;
-    for (const id of ['cardLabel', 'cardPrize']) {
-      const r = $(id).getBoundingClientRect();
-      for (let j = Math.max(0, Math.floor((r.top - f.top) * ky)); j < Math.min(ROWS, (r.bottom - f.top) * ky); j++)
-        for (let i = Math.max(0, Math.floor((r.left - f.left) * kx)); i < Math.min(COLS, (r.right - f.left) * kx); i++) zone.push(j * COLS + i);
-    }
+    zone = visible();
     return true;
   }
 
@@ -58,7 +66,7 @@
     }
     last = p;
   }
-  const check = () => { if (state === 'open' && zone.reduce((n, c) => n + cells[c], 0) >= zone.length * .85) announce(); };   /* 獎項文字刮出 85% 才算看到結果 */
+  const check = () => { if (state === 'open' && zone.reduce((n, c) => n + cells[c], 0) >= zone.length * .98) announce(); };   /* 整張刮完才公布；留 2% 給肉眼難辨的碎屑 */
 
   foil.onpointerdown = e => { if (e.button || !open()) return; foil.setPointerCapture(e.pointerId); last = null; rub(at(e)); };
   foil.onpointermove = e => { if (!last || !open()) return; for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) rub(at(q)); check(); };
