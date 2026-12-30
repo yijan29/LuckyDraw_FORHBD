@@ -14,3 +14,13 @@ window.burst = el => {
   }
   setTimeout(() => box.remove(), 2400);
 };
+
+/* LINE LIFF：讓頁面留在 LINE 裡開啟。ID 寫在 <body data-liff>；載入失敗或用一般瀏覽器開啟時，遊戲照常可玩 */
+(() => {
+  const liffId = document.body.dataset.liff;
+  if (!liffId) return;
+  const s = document.createElement('script');
+  s.src = 'https://static.line-scdn.net/liff/edge/2/sdk.js';
+  s.onload = () => liff.init({ liffId }).catch(e => console.warn('LIFF 啟動失敗', e));
+  document.head.append(s);
+})();
