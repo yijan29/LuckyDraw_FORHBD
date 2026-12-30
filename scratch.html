@@ -12,11 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<!-- 改了 css 或 js 就把所有頁面的 ?v= 數字加 1，手機才不會用到舊檔 -->
+<link rel="stylesheet" href="css/style.css?v=2">
 <link rel="preload" as="image" href="assets/foil.webp">
 </head>
 <body class="game">
-<div id="backdrop" aria-hidden="true"><img class="webA" src="assets/web-a.webp" alt=""><img class="s4" src="assets/spark-pair.webp" alt=""><img class="s5" src="assets/spark.webp" alt=""><img class="s6" src="assets/spark.webp" alt=""></div>
+<div id="backdrop" aria-hidden="true"><img class="webA" src="assets/web-a.webp" alt=""><img class="webB" src="assets/web-b.webp" alt=""><img class="s4" src="assets/spark-pair.webp" alt=""><img class="s5" src="assets/spark.webp" alt=""><img class="s6" src="assets/spark.webp" alt=""></div>
 <a class="menu" href="admin.html?from=scratch" aria-label="後台管理"><i></i><i></i><i></i></a>
 <main>
   <section id="scratch" class="view">
@@ -29,9 +30,9 @@
     <p class="note" id="scratchNote" role="status"></p>
   </section>
 </main>
-<script src="js/config.js"></script>
-<script src="js/store.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/scratch.js"></script>
+<script src="js/config.js?v=2"></script>
+<script src="js/store.js?v=2"></script>
+<script src="js/ui.js?v=2"></script>
+<script src="js/scratch.js?v=2"></script>
 </body>
 </html>

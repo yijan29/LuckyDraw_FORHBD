@@ -22,9 +22,6 @@ main:focus{outline:0}
 .burst{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
 .burst i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 12%,#aeb5c0 42%,#2b2f37 72%,#8d96a5)}
 
-/* 左下角金屬畫在頁面底圖上，才會一路鋪到手機瀏覽器工具列底下，不會被切斷 */
-.game{--webh:calc(var(--full)*.56);background:url(../assets/web-b.webp) 0 calc(var(--full) - var(--webh))/auto var(--webh) no-repeat,#08080a url(../assets/bg.webp) 0 0/900px}
-
 /* 右上角三條線 */
 .menu{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:grid;align-content:center;justify-items:center;gap:5px;width:48px;height:48px;border:1px solid #767d8a;border-radius:50%;background:#0b0c0fe6}
 .menu i{width:20px;height:2px;border-radius:2px;background:#fff}
@@ -121,7 +118,7 @@ td{color:#b4bac4}.win td{color:#fff;font-weight:700}
   #wheel{display:flex;gap:6px}
   .side{display:contents}
   #wheel .title{order:0;width:min(78%,340px)}.wheel{order:2;width:min(108%,560px);flex:none;margin:14px -4% 0}#spinBtn{order:3}#wheelNote{order:4}
-  .webA{height:40%;right:-14%}.webB{height:32%}.game{--webh:calc(var(--full)*.32)}
+  .webA{height:40%;right:-14%}.webB{height:32%}
   .s1{width:70px;left:2%;top:4%}.s2{width:30px;left:5%;top:23%}.s3{width:50px;left:auto;right:4%;bottom:6%}
   .s4{width:80px;left:3%;top:3%}.s5{width:28px;left:27%;top:6%}.s6{width:52px;right:6%;bottom:5%}
   .items li{grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:8px 12px}
@@ -132,6 +129,10 @@ td{color:#b4bac4}.win td{color:#fff;font-weight:700}
 /* 手機直式：標題、轉盤、按鈕剛好放進瀏覽器工具列之間，不必滑動 */
 @media(max-width:760px) and (orientation:portrait){
   .game main{padding-block:12px}
+  /* 左下角金屬鋪到螢幕最底：圖片和頁面底圖各畫一份、位置相同，Safari 工具列底下只有底圖畫得到 */
+  .game{--webh:calc(var(--full)*.32);background:url(../assets/web-b.webp) 0 calc(var(--full) - var(--webh))/auto var(--webh) no-repeat,#08080a url(../assets/bg.webp) 0 0/900px}
+  .game #backdrop{overflow:visible;clip-path:inset(0 0 -400px)}
+  .game .webB{top:calc(var(--full) - var(--webh));bottom:auto;height:var(--webh)}
   #wheel{--w:max(240px,min(94vw,54*var(--vh),560px))}
   #wheel .title{width:max(130px,min(100vw - 136px,340px,(100*var(--vh) - var(--w) - 158px)*1.625))}
   .wheel{width:var(--w);margin:14px 0 6px}
